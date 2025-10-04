@@ -7,8 +7,6 @@
 //#error WTH?  led_sysdefs needs to be included first
 #endif
 
-#include <Arduino.h>
-
 /// @file lib8tion.h
 /// Fast, efficient 8-bit math functions specifically
 /// designed for high-performance LED programming. 

@@ -142,7 +142,7 @@ class GFX_Layer : public GFX
         //https://forum.arduino.cc/index.php?topic=642749.0
         void drawCentreText(const char *buf, textPosition textPos = BOTTOM, const GFXfont *f = NULL, CRGB color = 0x8410, int yadjust = 0); // 128,128,128 RGB @ bottom row by default
     
-        void dim(byte value);
+        void dim(uint8_t value);
         void clear();
         inline void display(bool skip_transparent = false) {   //	flush to display / LED matrix via callbacks, skip transparent for performance reasons
 
@@ -224,12 +224,11 @@ class GFX_Layer : public GFX
 
 
     private:
-    
-        // Member variable to store the callback
-        std::function<void(int16_t, int16_t, uint8_t, uint8_t, uint8_t)> callback;
-
         uint16_t _width;
         uint16_t _height;
+
+        // Member variable to store the callback
+        std::function<void(int16_t, int16_t, uint8_t, uint8_t, uint8_t)> callback;
 };
 
 

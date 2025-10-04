@@ -1,7 +1,6 @@
 #ifndef _GFX_H_
 #define _GFX_H_
 
-#include "Arduino.h"
 #include "Print.h"
 #include "gfxfont.h"
 #include <type_traits>

@@ -7,11 +7,12 @@
  **/
 
 #include "GFX_Layer.hpp"
+#include <cstddef>
 
 /**
  * Dim all the pixels in the display.
  */
-void GFX_Layer::dim(byte value)  {   
+void GFX_Layer::dim(uint8_t value)  {   
 
 		// nscale8 max value is 255, or it'll flip back to 0 
 		// (documentation is wrong when it says x/256), it's actually x/255
@@ -531,8 +532,8 @@ CRGB GFX_LayerCompositor::blendPixels(CRGB base, CRGB overlay, BlendMode mode, u
 }
 
 void GFX_LayerCompositor::BlendAdvanced(GFX_Layer &_bgLayer, GFX_Layer &_fgLayer, BlendMode mode, uint8_t opacity) {
-    for (int y = 0; y < min(_bgLayer.getHeight(), _fgLayer.getHeight()); y++) {
-        for (int x = 0; x < min(_bgLayer.getWidth(), _fgLayer.getWidth()); x++) {
+    for (int y = 0; y < std::min(_bgLayer.getHeight(), _fgLayer.getHeight()); y++) {
+        for (int x = 0; x < std::min(_bgLayer.getWidth(), _fgLayer.getWidth()); x++) {
             CRGB base = _bgLayer.pixels->data[y][x];
             CRGB overlay = _fgLayer.pixels->data[y][x];
             
@@ -549,8 +550,8 @@ void GFX_LayerCompositor::BlendAdvanced(GFX_Layer &_bgLayer, GFX_Layer &_fgLayer
 }
 
 void GFX_LayerCompositor::Mask(GFX_Layer &_bgLayer, GFX_Layer &_fgLayer, GFX_Layer &_maskLayer) {
-    int max_width = min(min(_bgLayer.getWidth(), _fgLayer.getWidth()), _maskLayer.getWidth());
-    int max_height = min(min(_bgLayer.getHeight(), _fgLayer.getHeight()), _maskLayer.getHeight());
+    int max_width = std::min(std::min(_bgLayer.getWidth(), _fgLayer.getWidth()), _maskLayer.getWidth());
+    int max_height = std::min(std::min(_bgLayer.getHeight(), _fgLayer.getHeight()), _maskLayer.getHeight());
     
     for (int y = 0; y < max_height; y++) {
         for (int x = 0; x < max_width; x++) {
